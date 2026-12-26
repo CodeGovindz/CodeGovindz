@@ -1,73 +1,26 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/attention-dark.svg">
-  <img alt="Govind Sharma. Causal self-attention heatmap over the sentence 'Govind builds agents that retrieve, reason and ship.'" src="assets/attention-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.svg">
+  <img alt="Govind Sharma" src="assets/name-light.svg" width="100%">
 </picture>
 
-[LinkedIn](https://linkedin.com/in/govind--sharma) &nbsp;·&nbsp; [Email](mailto:govindsarswat256@gmail.com) &nbsp;·&nbsp; [X](https://x.com/govind_msi) &nbsp;·&nbsp; [IEEE paper](https://ieeexplore.ieee.org/document/11234197)
+AI engineer at Celebal Technologies. I build AI agents, and the checks that show when they can be trusted.
 
-### Abstract
+My interests are agent evaluation, retrieval-augmented generation, and preference tuning of open models.
 
-I work on the unglamorous half of LLM engineering: getting systems that demo well to stay correct, fast and affordable in production. At Celebal Technologies I ship agentic document workflows for enterprise clients on Azure, AWS, GCP and Databricks. Outside work I build tools for agents: web search, memory, crawling. This page is laid out like a paper because that is how I think about the work. Claims need baselines, and results need evals.
+### Selected work
 
-### 1 &nbsp; Methods
+**[Receipts](https://github.com/CodeGovindz/receipts)** checks the claims in a pull request against its diff, tests and CI results. [Try it live](https://pr-receipts.vercel.app).
 
-| | |
-|---|---|
-| **Agents** | LangGraph supervisor graphs, MCP tools, async FastAPI |
-| **Retrieval** | Hybrid BM25 + dense, cross-encoder rerank, GraphRAG on Neo4j |
-| **Post-training** | QLoRA → DPO on open 7B models, served with vLLM + AWQ |
-| **Evals** | RAGAS, LLM-as-judge, Langfuse, CI gates on faithfulness |
+**[Cordin AI](https://github.com/CodeGovindz/cordin-ai)** is a governed platform for publishing AI agents. In a live test, a rollback took [11.6 seconds](https://github.com/CodeGovindz/cordin-ai/blob/main/docs/research/task-09/findings-9.md).
 
-```math
-\mathcal{L}_{\mathrm{DPO}} = -\,\mathbb{E}\!\left[\log\sigma\!\left(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)} - \beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}\right)\right]
-```
+**[GEXA](https://github.com/CodeGovindz/GEXA)** is a web search API for agents, with semantic search, crawling and cited answers.
 
-### 2 &nbsp; Results
+**[MindLayer](https://github.com/CodeGovindz/MindLayer)** keeps one conversation's memory intact while you switch between LLMs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-  <img alt="Figure 2: quality gains and cost/latency reductions across shipped systems" src="assets/results-light.svg" width="100%">
-</picture>
+### Publication
 
-The GraphRAG pipeline indexes 15K+ documents and improves retrieval accuracy by about 35% over a vector-only baseline. The Text-to-SQL agent uses human-in-the-loop validation and lets 50+ non-technical users run their own analytics, so a request that used to take days now takes minutes.
+A. Suthar, **G. Sharma**, A. Bharti, H. P. Agrawal, D. Jain and G. M. Khanal. [Enhancing Assistive Communication through IoT-Based Hand Gesture Recognition](https://doi.org/10.1109/CCPIS65231.2025.11234197). IEEE CCPIS, 2025.
 
-### 3 &nbsp; System design
+### Contact
 
-```mermaid
-flowchart LR
-    Q([query]) --> C{cache}
-    C -- miss --> H[BM25 + dense] --> R[rerank] --> G[LLM] --> A([answer])
-    C -- hit --> A
-    G -. traces .-> E[RAGAS eval gate]
-    E -- regression --> X[[merge blocked]]
-```
-
-**Figure 3.** Eval-gated RAG over 2,000+ SEC 10-K filings.
-
-### 4 &nbsp; Open source
-
-| | |
-|---|---|
-| [**GEXA**](https://github.com/CodeGovindz/GEXA) | Web search API for AI agents |
-| [**MindLayer**](https://github.com/CodeGovindz/MindLayer) | Switch LLMs without losing memory |
-| [**Web-Crawler**](https://github.com/CodeGovindz/Web-Crawler) | Async crawler with JS rendering and stealth |
-| [**Manan**](https://github.com/CodeGovindz/Manan) | Privacy-first mental health app |
-
-### References
-
-[1] "Enhancing Assistive Communication through IoT-Based Hand Gesture Recognition," *IEEE CCPIS*, 2025. [[IEEE Xplore]](https://ieeexplore.ieee.org/document/11234197)
-
-<details>
-<summary><b>Appendix A</b> &nbsp; Stack</summary>
-<br>
-
-```
-agents      LangGraph, Semantic Kernel, MCP, FastAPI (async), Pydantic
-retrieval   FAISS, Neo4j, BM25, cross-encoders, Azure AI Search, Databricks Vector Search
-training    PyTorch, TRL, Unsloth, PEFT (LoRA / QLoRA), DPO, LayoutLMv3
-serving     vLLM, AWQ, Docker, Kubernetes, Terraform
-ops         MLflow, Langfuse, RAGAS, GitHub Actions, Azure DevOps
-cloud       Azure OpenAI, AWS (SageMaker, Bedrock, ECS), GCP Vertex AI, Databricks
-```
-
-</details>
+[LinkedIn](https://linkedin.com/in/govind--sharma), [email](mailto:govindsarswat256@gmail.com) or [X](https://x.com/govind_msi)
